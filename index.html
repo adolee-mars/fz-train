@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="训练">
+<meta name="theme-color" content="#0b0d10">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="icon" href="./icons/icon-192.png">
+<title>训练计划 · 周期 6 · W1 · 12.21–12.27</title>
+<style>
+:root{
+  --ink:#0b0d10; --panel:#14181d; --panel2:#1b2027; --line:#2a313a;
+  --txt:#eef2f6; --mut:#a3adb9; --dim:#6f7a87;
+  --orange:#ff7a1a; --lime:#b8f14a; --amber:#ffc24b;
+  --display:"Arial Black","PingFang SC","Microsoft YaHei",sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--txt);font-family:var(--body);line-height:1.6;
+  background-image:radial-gradient(900px 400px at 10% -10%,rgba(255,122,26,.10),transparent 70%);
+  padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:920px;margin:0 auto;padding:16px 14px 56px}
+
+header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.kicker{font-family:var(--display);font-size:10.5px;letter-spacing:.2em;color:var(--orange);text-transform:uppercase}
+h1{font-family:var(--display);font-size:24px;line-height:1.15;letter-spacing:-.5px;margin:5px 0 0}
+h1 em{font-style:normal;color:var(--orange)}
+
+.chg{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:12px 0 14px}
+.chg .h{font-size:10.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.chg ul{list-style:none}
+.chg li{font-size:12.5px;color:var(--mut);padding:4px 0;border-top:1px solid rgba(255,255,255,.05);line-height:1.5}
+.chg li:first-child{border-top:none}
+.chg li b{color:var(--txt);font-weight:600}
+
+.tabrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+.tabrow::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);color:var(--mut);
+  padding:8px 12px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+  font-family:var(--body);transition:.15s}
+.tab.on{background:var(--orange);border-color:var(--orange);color:#12161a}
+.tab .tdot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--lime);margin-right:5px;vertical-align:2px}
+.tab.on .tdot{background:#12161a}
+.tab .today{margin-left:5px;font-size:9.5px;background:#12161a;color:var(--lime);padding:1px 4px;border-radius:4px}
+.tab.on .today{background:rgba(18,22,26,.25);color:#12161a}
+
+.day{display:none}
+.day.on{display:block}
+.shead{border-left:3px solid var(--orange);padding-left:11px;margin-bottom:12px}
+.shead .type{font-family:var(--display);font-size:18px;letter-spacing:-.3px}
+.shead .meta{font-size:12px;color:var(--mut);margin-top:3px}
+.shead .meta b{color:var(--lime);font-weight:600}
+
+.line{font-size:12.5px;color:var(--mut);background:var(--panel2);border-radius:9px;
+  padding:8px 12px;margin-bottom:8px;border-left:2px solid var(--line)}
+.line b{color:var(--txt);font-weight:600}
+.line.hr{border-left-color:var(--orange)}
+.line.min{border-left-color:var(--lime)}
+.line.alt{border-left-color:var(--amber)}
+
+.warm{background:var(--panel2);border:1px solid var(--line);border-left:2px solid var(--orange);border-radius:11px;padding:10px 12px;margin-bottom:10px}
+.warm .wt{font-family:var(--display);font-size:10.5px;letter-spacing:.16em;color:var(--orange);text-transform:uppercase;margin-bottom:5px}
+.warm ol{list-style:none}
+.warm li{display:grid;grid-template-columns:60px 1fr;gap:8px;font-size:12.5px;color:var(--mut);padding:4px 0;border-top:1px solid rgba(255,255,255,.05)}
+.warm li:first-child{border-top:none}
+.warm li b{color:var(--txt);font-weight:600}
+.warm li .t{color:var(--dim);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;padding-top:1px}
+.warm .wtail{font-size:11.5px;color:var(--lime);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+
+.exlist{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;
+  display:grid;grid-template-columns:180px 160px 1fr;gap:12px;align-items:center}
+.ex .nm{font-weight:600;font-size:14px;line-height:1.35}
+.ex .nm .en{display:block;font-size:9.5px;color:var(--dim);letter-spacing:.1em;font-weight:500;margin-top:1px}
+.ex .nm a{display:inline-block;margin-top:4px;font-size:10.5px;color:var(--orange);text-decoration:none;
+  border:1px solid rgba(255,122,26,.4);border-radius:5px;padding:1px 6px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11.5px;font-weight:600;padding:3px 7px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag.s{background:rgba(255,255,255,.06);color:var(--txt)}
+.tag.l{background:rgba(255,122,26,.15);color:var(--orange)}
+.tag.r{background:transparent;color:var(--dim);padding-left:0}
+.ex .pt{font-size:12.5px;color:var(--mut);line-height:1.55}
+.ex .pt b{color:var(--txt);font-weight:600}
+.ex .pt .alt{color:var(--amber)}
+
+.stitle{font-family:var(--display);font-size:11.5px;letter-spacing:.16em;color:var(--orange);
+  text-transform:uppercase;margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.stitle:after{content:"";flex:1;height:1px;background:var(--line)}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.st .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.st .h b{font-size:13px;font-weight:600}
+.st .h span{font-size:10.5px;color:var(--orange);font-weight:600;white-space:nowrap}
+.st p{font-size:12px;color:var(--mut);line-height:1.5}
+.st p b{color:var(--txt);font-weight:600}
+.st .w{font-size:11px;color:var(--amber);margin-top:4px}
+.st .for{font-size:10.5px;color:var(--dim);margin-top:5px;padding-top:5px;border-top:1px dashed var(--line)}
+
+.sec{margin-top:26px}
+.sec h2{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mini .k{font-size:10px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;font-weight:700}
+.mini .v{font-size:13px;font-weight:600;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:10.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;font-weight:600}
+td{color:var(--mut)}
+td b{color:var(--txt);font-weight:600}
+.joint{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.jb{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--mut)}
+.jb b{display:block;color:var(--txt);font-size:12.5px;margin-bottom:2px;font-weight:600}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media(max-width:760px){
+  h1{font-size:21px}
+  .ex{grid-template-columns:1fr;gap:7px;padding:12px}
+  .ex .nm{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .ex .nm .en{display:none}
+  .ex .nm a{margin-top:0;flex:0 0 auto}
+  .stgrid{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr}
+  .joint{grid-template-columns:1fr}
+  table{font-size:12px}
+  th,td{padding:7px 6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">周期 6 · W1 · 起点周</div>
+  <h1>12.21 – 12.27 <em>训练计划</em></h1>
+</header>
+
+<div class="chg">
+  <div class="h">本周变更</div>
+  <ul>
+    <li><b>腿链 +1 档：</b>哈克 单边 47.5（轮换回归）· 臀桥 40 · 腿弯举 52.5 · 髋外展 80</li>
+    <li><b>背 45kg 结案日（12/22）：</b>回「最后 2 次是否标准」→ 标准 W2 上 48，变形回 42</li>
+    <li><b>有氧 A +1 档：</b>坡走 12 / 5.8、椭圆 13 / 74；B 划船掉 2:50 立刻降档 6 保配速</li>
+    <li><b>全部动作 4 组</b>；胸日补回 卧推 35kg 4×14</li>
+  </ul>
+</div>
+
+<div class="tabrow">
+  <button class="tab on" data-d="d1" data-date="2026-12-21"><span class="tdot"></span>周一 有氧 A</button>
+  <button class="tab" data-d="d2" data-date="2026-12-22"><span class="tdot"></span>周二 背+二头</button>
+  <button class="tab" data-d="d3" data-date="2026-12-23"><span class="tdot"></span>周三 有氧 B</button>
+  <button class="tab" data-d="d4" data-date="2026-12-24"><span class="tdot"></span>周四 腿+臀</button>
+  <button class="tab" data-d="d5" data-date="2026-12-25"><span class="tdot"></span>周五 有氧 C</button>
+  <button class="tab" data-d="d6" data-date="2026-12-26"><span class="tdot"></span>周六 胸+三头+肩</button>
+  <button class="tab" data-d="d7" data-date="2026-12-27"><span class="tdot"></span>周日 休息</button>
+</div>
+
+<!-- ============ 周一 · 有氧 A ============ -->
+<section class="day on" id="d1">
+  <div class="shead">
+    <div class="type">有氧 A · 坡度快走 + 椭圆</div>
+    <div class="meta">周一 12/21 · 18:30–19:30 · 约 <b>60 min</b> · 主项 50（含 5min 渐进）+ 拉伸 6 + 换器械 5</div>
+  </div>
+  <div class="line"><b>热身不单做：</b>坡走前 5 分钟即热身——坡度 6 → 10 → 12、速度 4.6 → 5.2 → 5.8，第 5 分钟落到 12 / 5.8。</div>
+  <div class="exlist">
+    <div class="ex">
+      <div class="nm">坡度快走<span class="en">INCLINE WALK</span></div>
+      <div class="tags"><span class="tag s">25 min</span><span class="tag l">坡度 12</span><span class="tag l">速度 5.8</span></div>
+      <div class="pt"><b>手不扶扶手</b>，步幅小、全脚掌落地，全程 5.8。<span class="alt">膝或跟腱不适 → 坡度 9、速度 5.0</span></div>
+    </div>
+    <div class="ex">
+      <div class="nm">椭圆机<span class="en">ELLIPTICAL</span></div>
+      <div class="tags"><span class="tag s">25 min</span><span class="tag l">阻力 13</span><span class="tag r">踏频 74</span></div>
+      <div class="pt"><b>阻力 13 + 踏频 74</b> 是处方值，别滑回 12 / 70。身体直立、膝朝脚尖。<span class="alt">膝内不适 → 12 / 76</span></div>
+    </div>
+  </div>
+  <div class="line hr"><b>参数处方：</b>坡走 12 / 5.8 × 25min + 椭圆 13 / 74 × 25min。目标平均 <b>135–138</b>，峰值 ≤155。</div>
+  <div class="line min"><b>最低完成版：</b>坡走 18min（12 / 5.8）+ 椭圆 15min（13 / 74）+ 拉伸 3min。<b>坡走不许省。</b></div>
+  <div class="line alt"><b>器械被占：</b>跑步机没位 → 等位，或先椭圆 25min（13 / 74）；都满 → 卧式单车 50min（10 / 88）。只换一次。</div>
+  <div class="stitle">该日拉伸 · 6 min</div>
+  <div class="stgrid">
+    <div class="st"><div class="h"><b>小腿后侧 · 推墙式</b><span>40s/侧</span></div><p>后腿伸直、<b>脚跟踩地</b>，前腿屈膝身体前压</p><div class="w">跟腱刺痛 → 减小前压幅度</div><div class="for">对应 · 坡度快走 / 椭圆机</div></div>
+    <div class="st"><div class="h"><b>股四头 · 扶墙站立</b><span>40s/侧</span></div><p>抓同侧脚踝拉向臀部，<b>两膝并拢、膝盖朝下</b></p><div class="w">抓不到 → 毛巾套脚背</div><div class="for">对应 · 坡度快走</div></div>
+    <div class="st"><div class="h"><b>臀部 · 坐姿 4 字</b><span>40s/侧</span></div><p>脚踝搭对侧膝上，背挺直缓慢前倾</p><div class="w">膝内刺痛 → 减小前倾</div><div class="for">对应 · 椭圆机</div></div>
+    <div class="st"><div class="h"><b>髋屈肌 · 跪姿弓步</b><span>40s/侧</span></div><p>后膝着垫、前腿 90°，<b>骨盆后倾、臀收紧</b></p><div class="w">膝压垫不适 → 站姿替代</div><div class="for">对应 · 椭圆机 / 坡度快走</div></div>
+  </div>
+  <div class="line"><b>泡沫轴：</b>小腿后侧 45s（坡走 25min 后最紧）。<b>不滚腰椎。</b></div>
+</section>
+
+<!-- ============ 周二 · 背 + 二头 ============ -->
+<section class="day" id="d2">
+  <div class="shead">
+    <div class="type">力量 · 背 + 二头</div>
+    <div class="meta">周二 12/22 · 18:30–19:30 · 约 <b>75–85 min</b> · 热身 5 + 主训 50–60 + 拉伸 6</div>
+  </div>
+  <div class="line hr"><b>45kg 结案日：</b>最后 2 次标准 → W2 上 48；变形 → 回 42；<b>不报不加档。</b></div>
+  <div class="line"><b>器械动线：</b>绳索区（下拉 → 直臂下压 → 面拉）→ 器械区（坐姿划船）→ 哑铃区（弯举）→ 垫子（鸟狗）。</div>
+  <div class="warm"><div class="wt">热身 · 5 min</div><ol>
+    <li><span class="t">0–3</span><span><b>椭圆机</b> · 阻力 8–9 · 踏频 60，心率爬到 110–120</span></li>
+    <li><span class="t">3–4</span><span><b>弹力带肩外旋</b> · 15 次/侧</span></li>
+    <li><span class="t">4–5</span><span><b>高位下拉 36kg × 12</b> · 激活组，不计入 4 组</span></li>
+  </ol><div class="wtail">划船同样先 36kg × 12 激活；组间休 75s，不缩。</div></div>
+  <div class="exlist">
+    <div class="ex">
+      <div class="nm">高位下拉<span class="en">LAT PULLDOWN</span><a href="https://www.muscledb.cn/exercises?muscle=back" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 12</span><span class="tag l">45kg</span><span class="tag r">休 75s</span></div>
+      <div class="pt">反握窄握，先沉肩再拉，肘贴体侧、胸口找杆。<span class="alt">握距变宽 → 改回正握宽握</span></div>
+    </div>
+    <div class="ex">
+      <div class="nm">坐姿划船<span class="en">SEATED ROW</span><a href="https://www.muscledb.cn/exercises?muscle=back" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 12</span><span class="tag l">45kg</span><span class="tag r">休 75s</span></div>
+      <div class="pt">先收肩胛再拉，挺胸不含腰，肘不超过身后。<span class="alt">腰发紧 → 回 42kg</span></div>
+    </div>
+    <div class="ex">
+      <div class="nm">直臂下压<span class="en">STRAIGHT-ARM PULLDOWN</span><a href="https://www.muscledb.cn/exercises?muscle=back" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 20</span><span class="tag l">15kg</span><span class="tag r">休 45s</span></div>
+      <div class="pt">肘微屈固定，腋下发力向下压，离心放慢到 3 秒。</div>
+    </div>
+    <div class="ex">
+      <div class="nm">哑铃弯举<span class="en">DB CURL</span><a href="https://www.muscledb.cn/exercises?muscle=arm" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 20</span><span class="tag l">7.5kg/只</span><span class="tag r">休 45s</span></div>
+      <div class="pt">肘不前后摆，<b>慢放 3 秒</b>。</div>
+    </div>
+    <div class="ex">
+      <div class="nm">面拉<span class="en">FACE PULL</span><a href="https://www.muscledb.cn/exercises?muscle=shoulders" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 20</span><span class="tag l">15kg</span><span class="tag r">休 45s</span></div>
+      <div class="pt">拉向额头，手高于肘，不用腰甩。</div>
+    </div>
+    <div class="ex">
+      <div class="nm">鸟狗式<span class="en">BIRD DOG</span><a href="https://www.muscledb.cn/exercises?muscle=abs" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 8/侧</span><span class="tag r">休 30s</span></div>
+      <div class="pt">四点跪，<b>骨盆不转</b>，对侧手脚慢伸。<span class="alt">19:25 还没做完 → 整节砍掉</span></div>
+    </div>
+  </div>
+  <div class="line min"><b>最低完成版：</b>下拉 3×12 + 划船 3×12 + 面拉 3×15 + 鸟狗 2×8 = <b>约 35min</b>，拉伸照做。</div>
+  <div class="line alt"><b>排队超过 5 分钟：</b>直接跳到下一个动作，把排队的挪到末尾。<b>不要站着等。</b></div>
+  <div class="stitle">该日拉伸 · 6 min</div>
+  <div class="stgrid">
+    <div class="st"><div class="h"><b>背阔肌 · 扶墙下压</b><span>40s/侧</span></div><p>双手扶高位，屈髋后坐，<b>背拉长、肋骨不外翻</b></p><div class="w">肩前侧痛 → 手位降一档</div><div class="for">对应 · 高位下拉 / 直臂下压</div></div>
+    <div class="st"><div class="h"><b>二头肌 · 扶墙转体</b><span>40s/侧</span></div><p>手臂后伸扶墙，<b>拇指朝下</b>，身体向对侧转</p><div class="w">肩前侧刺痛 → 改前臂拉伸</div><div class="for">对应 · 哑铃弯举</div></div>
+    <div class="st"><div class="h"><b>上背 / 后三角 · 交叉臂</b><span>40s/侧</span></div><p>一手横过胸前，另一手压肘，<b>肩胛下沉</b></p><div class="w">肩峰刺痛 → 只做轻压</div><div class="for">对应 · 面拉 / 坐姿划船</div></div>
+    <div class="st"><div class="h"><b>胸椎旋转 · 跪姿转体</b><span>10 次/侧</span></div><p>四点跪抱头，肘转向天花板，<b>腰椎不跟着转</b></p><div class="w">腰痛 → 幅度减半</div><div class="for">对应 · 坐姿划船（腰背放松）</div></div>
+  </div>
+  <div class="line"><b>泡沫轴：</b>上背（肩胛下缘）45s，改善圆肩。<b>不滚腰椎。</b></div>
+</section>
+
+<!-- ============ 周三 · 有氧 B ============ -->
+<section class="day" id="d3">
+  <div class="shead">
+    <div class="type">有氧 B · 划船机 + 椭圆</div>
+    <div class="meta">周三 12/23 · 18:30–19:30 · 约 <b>58 min</b> · 主项 45（含 5min 渐进）+ 拉伸 6 + 换器械 4</div>
+  </div>
+  <div class="line hr"><b>B 连续三周均值 125：</b>问题在划船段——22min 不中断、2:40 打满，别滑档。</div>
+  <div class="line"><b>热身不单做：</b>划船前 5 分钟即热身——档 3 → 4 → 6、配速 3:05 → 2:55 → 2:45，第 5 分钟进正式档。</div>
+  <div class="exlist">
+    <div class="ex">
+      <div class="nm">划船机<span class="en">ROWING ERG</span></div>
+      <div class="tags"><span class="tag s">22 min</span><span class="tag l">档 7</span><span class="tag r">配速 2:40</span></div>
+      <div class="pt"><b>腿 → 髋 → 臂</b>，回程<b>臂 → 髋 → 腿</b>；腰不弓、不甩。<b>掉到 2:50 立刻降档 6 保配速，不中断。</b><span class="alt">腰不适 → 改椭圆 22min</span></div>
+    </div>
+    <div class="ex">
+      <div class="nm">椭圆机<span class="en">ELLIPTICAL</span></div>
+      <div class="tags"><span class="tag s">23 min</span><span class="tag l">阻力 13</span><span class="tag r">踏频 74</span></div>
+      <div class="pt">第 10min 起每 5min 插 2min <b>踏频 80</b>（共 4 段），<b>不许省</b>。身体直立、膝朝脚尖。<span class="alt">膝内不适 → 12 / 76</span></div>
+    </div>
+  </div>
+  <div class="line hr"><b>参数处方：</b>划船 档 7 / 2:40 × 22min + 椭圆 13 / 74 × 23min（含 4 段 80）。目标平均 <b>≥132</b>。</div>
+  <div class="line"><b>自检（每 5 分钟）：</b>说一句完整的话——<b>能顺畅说完 = 太低，踏频 +5</b>；只能蹦 2–3 字 = 对了。</div>
+  <div class="line min"><b>最低完成版：</b>划船 15min（档 7）+ 椭圆 15min（13 / 74）+ 拉伸 3min。<b>划船不许省。</b></div>
+  <div class="line alt"><b>器械被占：</b>划船机没位 → 先椭圆 23min（13 / 74）；都满 → 坡走 45min（12 / 5.8）。只换一次。</div>
+  <div class="stitle">该日拉伸 · 6 min</div>
+  <div class="stgrid">
+    <div class="st"><div class="h"><b>背阔肌 · 扶墙下压</b><span>40s/侧</span></div><p>双手扶高位，屈髋后坐，<b>背拉长、肋骨不外翻</b></p><div class="w">肩前侧痛 → 手位降一档</div><div class="for">对应 · 划船机</div></div>
+    <div class="st"><div class="h"><b>腘绳肌 · 坐姿前倾</b><span>40s/侧</span></div><p>一腿伸直脚尖回勾，<b>背挺直从髋前倾</b></p><div class="w">腰不适 → 改仰卧毛巾</div><div class="for">对应 · 划船机 / 椭圆机</div></div>
+    <div class="st"><div class="h"><b>小腿后侧 · 推墙式</b><span>40s/侧</span></div><p>后腿伸直脚跟踩地，<b>不弹震</b></p><div class="w">跟腱刺痛 → 减小幅度</div><div class="for">对应 · 椭圆机</div></div>
+    <div class="st"><div class="h"><b>臀部 · 坐姿 4 字</b><span>40s/侧</span></div><p>脚踝搭对侧膝，背挺直前倾，<b>感受臀深层</b></p><div class="w">膝内痛 → 减小前倾</div><div class="for">对应 · 划船机 / 椭圆机</div></div>
+  </div>
+  <div class="line"><b>泡沫轴：</b>上背（肩胛下缘）45s + 小腿 45s。划船后<b>腰紧就做猫牛 10 次</b>，别滚腰椎。</div>
+</section>
+
+<!-- ============ 周四 · 腿 + 臀 ============ -->
+<section class="day" id="d4">
+  <div class="shead">
+    <div class="type">力量 · 腿 + 臀 · 哈克轮换回归</div>
+    <div class="meta">周四 12/24 · 18:30–19:30 · 约 <b>75–85 min</b> · 热身 5 + 主训 50–60 + 拉伸 6</div>
+  </div>
+  <div class="line hr"><b>轮换回哈克：</b>单边 47.5（共 95）首跑，腿推轮休；前 2 组不满 12 → 退单边 45 做满 4×12。腿推 86 留 12/31。</div>
+  <div class="line"><b>器械动线：</b>哈克架 → 腿弯举 → 髋外展 → 垫子（臀桥 + 死虫）。</div>
+  <div class="warm"><div class="wt">热身 · 5 min</div><ol>
+    <li><span class="t">0–3</span><span><b>椭圆机</b> · 阻力 8–9 · 踏频 50</span></li>
+    <li><span class="t">3–4</span><span><b>蚌式</b> · 15 次/侧，膝盖不往回掉</span></li>
+    <li><span class="t">4–5</span><span><b>哈克 单边 30kg × 12</b> · 激活组，不计入 4 组</span></li>
+  </ol><div class="wtail">组间休 90s，别用短休息换重量。</div></div>
+  <div class="exlist">
+    <div class="ex">
+      <div class="nm">哈克深蹲<span class="en">HACK SQUAT</span><a href="https://www.muscledb.cn/exercises?muscle=quads" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 12</span><span class="tag l">单边 47.5</span><span class="tag r">休 90s</span></div>
+      <div class="pt">背臀贴实靠垫，脚踩踏板<b>中高位</b>，膝对脚尖、<b>≤90°、不锁死</b>。<span class="alt">膝前侧压迫感 → 脚位再抬高；刺痛 → 停，改靠墙静蹲</span></div>
+    </div>
+    <div class="ex">
+      <div class="nm">哑铃臀桥<span class="en">DB HIP THRUST</span><a href="https://www.muscledb.cn/exercises?muscle=glutes" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 12</span><span class="tag l">40kg</span><span class="tag r">休 75s</span></div>
+      <div class="pt">顶髋停 1 秒，<b>肋骨不外翻</b>，下巴收、腰不代偿。</div>
+    </div>
+    <div class="ex">
+      <div class="nm">俯卧腿弯举<span class="en">LYING LEG CURL</span><a href="https://www.muscledb.cn/exercises?muscle=hamstrings" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 12</span><span class="tag l">52.5kg</span><span class="tag r">休 60s</span></div>
+      <div class="pt">髋贴垫不翘起，<b>慢放 2–3 秒</b>，不甩腿。</div>
+    </div>
+    <div class="ex">
+      <div class="nm">坐姿髋外展<span class="en">HIP ABDUCTION</span><a href="https://www.muscledb.cn/exercises?muscle=glutes" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 15</span><span class="tag l">80kg</span><span class="tag r">休 45s</span></div>
+      <div class="pt">坐稳不借力，开合匀速。<span class="alt">髋前侧夹痛 → 略前倾再做</span></div>
+    </div>
+    <div class="ex">
+      <div class="nm">死虫式<span class="en">DEAD BUG</span><a href="https://www.muscledb.cn/exercises?muscle=abs" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 10/侧</span><span class="tag r">休 30s</span></div>
+      <div class="pt"><b>腰贴地</b>，对侧手脚慢伸。<span class="alt">19:25 还没做完 → 整节砍掉</span></div>
+    </div>
+  </div>
+  <div class="line min"><b>最低完成版：</b>哈克 3×12 + 臀桥 3×12 + 腿弯举 3×12 + 死虫 2×10 = <b>约 32min</b>，拉伸照做。</div>
+  <div class="line alt"><b>排队超过 5 分钟：</b>哈克被占 → 先做腿弯举和髋外展，主项最后补；<b>不站着等，也不跳过下肢主项。</b></div>
+  <div class="stitle">该日拉伸 · 6 min</div>
+  <div class="stgrid">
+    <div class="st"><div class="h"><b>股四头 · 扶墙站立</b><span>40s/侧</span></div><p>抓同侧脚踝拉向臀部，<b>两膝并拢</b>、骨盆微后倾</p><div class="w">抓不到 → 毛巾套脚</div><div class="for">对应 · 哈克深蹲</div></div>
+    <div class="st"><div class="h"><b>腘绳肌 · 仰卧毛巾</b><span>40s/侧</span></div><p>毛巾套脚掌，腿缓慢伸直拉起，<b>腰贴地不拱</b></p><div class="w">腿麻 → 减小抬高角度</div><div class="for">对应 · 俯卧腿弯举</div></div>
+    <div class="st"><div class="h"><b>臀部 · 坐姿 4 字</b><span>40s/侧</span></div><p>脚踝搭对侧膝，背挺直前倾，<b>感受臀深层</b></p><div class="w">膝内刺痛 → 减小角度</div><div class="for">对应 · 臀桥 / 髋外展</div></div>
+    <div class="st"><div class="h"><b>髋屈肌 · 跪姿弓步</b><span>40s/侧</span></div><p>后膝着垫前腿 90°，<b>骨盆后倾、臀收紧</b></p><div class="w">膝压垫不适 → 站姿替代</div><div class="for">对应 · 哈克深蹲 / 臀桥</div></div>
+  </div>
+  <div class="line"><b>泡沫轴：</b>大腿前侧外侧、臀部 各 45s。<b>拉到微酸即停</b>，不拉到痛。</div>
+</section>
+
+<!-- ============ 周五 · 有氧 C ============ -->
+<section class="day" id="d5">
+  <div class="shead">
+    <div class="type">有氧 C · 坡走间歇 + 卧式单车</div>
+    <div class="meta">周五 12/25 · 18:30–19:30 · 约 <b>55 min 封顶</b> · 主项 45（含 5min 渐进）+ 拉伸 6 + 换器械 4</div>
+  </div>
+  <div class="line hr"><b>本周强度课：</b>8 轮间歇，<b>慢段不许放松到能聊天</b>。做完就拉伸，不加练、不补时长。</div>
+  <div class="line"><b>热身不单做：</b>坡走前 5 分钟即热身——坡度 6 → 8、速度 4.5 → 5.0，第 5 分钟进间歇。</div>
+  <div class="exlist">
+    <div class="ex">
+      <div class="nm">坡度快走间歇<span class="en">INCLINE INTERVALS</span></div>
+      <div class="tags"><span class="tag s">8 轮 = 24 min</span><span class="tag l">坡度 14 / 11</span><span class="tag l">速度 5.8 / 4.5</span></div>
+      <div class="pt">每轮 <b>1min 坡度 14 + 2min 坡度 11</b>，共 8 轮。快段<b>不扶扶手</b>，慢段别垫脚抢速度。<span class="alt">膝踝不适 → 12 / 9</span></div>
+    </div>
+    <div class="ex">
+      <div class="nm">卧式单车<span class="en">RECUMBENT BIKE</span></div>
+      <div class="tags"><span class="tag s">21 min</span><span class="tag l">阻力 11</span><span class="tag r">踏频 90</span></div>
+      <div class="pt">靠背贴实，<b>膝不内扣</b>。用它把心率稳在 135–142 收尾，别再冲峰值。</div>
+    </div>
+  </div>
+  <div class="line hr"><b>参数处方：</b>快段 14 / 5.8、慢段 11 / 4.5、单车 11 / 90。<b>中途只数轮次</b>（8 轮），不看心率区间。</div>
+  <div class="line min"><b>最低完成版：</b>坡走间歇 6 轮（18min）+ 单车 12min + 拉伸 3min = 33min。<b>20:00 前无法开始就执行这一版。</b></div>
+  <div class="line alt"><b>器械被占：</b>跑步机没位 → 椭圆同节奏（1min 阻力 13 + 2min 阻力 9）× 8 轮，<b>不许改匀速</b>。</div>
+  <div class="stitle">该日拉伸 · 6 min</div>
+  <div class="stgrid">
+    <div class="st"><div class="h"><b>小腿后侧 · 推墙式</b><span>40s/侧</span></div><p>后腿伸直脚跟踩地，前压，<b>后膝不锁死</b></p><div class="w">跟腱刺痛 → 减小幅度</div><div class="for">对应 · 坡走间歇</div></div>
+    <div class="st"><div class="h"><b>股四头 · 扶墙站立</b><span>40s/侧</span></div><p>抓脚踝拉向臀部，两膝并拢、<b>膝盖朝下</b></p><div class="w">抓不到 → 毛巾套脚</div><div class="for">对应 · 坡度快走</div></div>
+    <div class="st"><div class="h"><b>腘绳肌 · 坐姿前倾</b><span>40s/侧</span></div><p>一腿伸直脚尖回勾，<b>背挺直从髋前倾</b></p><div class="w">腰不适 → 改仰卧毛巾</div><div class="for">对应 · 卧式单车</div></div>
+    <div class="st"><div class="h"><b>臀部 · 坐姿 4 字</b><span>40s/侧</span></div><p>脚踝搭对侧膝，背挺直前倾</p><div class="w">膝内痛 → 减小前倾</div><div class="for">对应 · 卧式单车</div></div>
+  </div>
+  <div class="line"><b>泡沫轴：</b>小腿 45s（间歇后最紧）。单车后髋屈肌紧，跪姿弓步可加 1 组。</div>
+</section>
+
+<!-- ============ 周六 · 胸 + 三头 + 肩 ============ -->
+<section class="day" id="d6">
+  <div class="shead">
+    <div class="type">力量 · 胸 + 三头 + 肩</div>
+    <div class="meta">周六 12/26 · 18:30–19:30 · 约 <b>70–80 min</b> · 热身 5 + 主训 45–55 + 拉伸 6</div>
+  </div>
+  <div class="line hr"><b>卧推 35kg 4×14：</b>只加次数不加片；4 组都 14 次干净且不变形 → W2 上 37.5。</div>
+  <div class="line"><b>器械动线：</b>卧推架（卧推 → 上斜）→ 蝴蝶机 → 哑铃区（侧平举）→ 绳索区（下压）。<b>核心不做，省 5min。</b></div>
+  <div class="warm"><div class="wt">热身 · 5 min</div><ol>
+    <li><span class="t">0–3</span><span><b>椭圆机</b> · 阻力 8–9 · 踏频 60</span></li>
+    <li><span class="t">3–4</span><span><b>弹力带肩外旋</b> · 15 次/侧 ＋ 空杆推 15 次</span></li>
+    <li><span class="t">4–5</span><span><b>卧推 25kg × 12</b> · 激活组，不计入 4 组</span></li>
+  </ol><div class="wtail">第 1 组起上 35kg；<b>必须上保护架</b>。</div></div>
+  <div class="exlist">
+    <div class="ex">
+      <div class="nm">杠铃卧推<span class="en">BARBELL BENCH PRESS</span><a href="https://www.muscledb.cn/exercises?muscle=chest" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 14</span><span class="tag l">35kg</span><span class="tag r">休 90s</span></div>
+      <div class="pt">肩胛后收下沉、<b>臀不离凳</b>，杆下到胸线中下。<span class="alt">肩前侧刺痛 → 改坐姿推胸（同 35kg）</span></div>
+    </div>
+    <div class="ex">
+      <div class="nm">上斜杠铃卧推<span class="en">INCLINE BENCH</span><a href="https://www.muscledb.cn/exercises?muscle=chest" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 15</span><span class="tag l">30kg</span><span class="tag r">休 75s</span></div>
+      <div class="pt">靠背 30–40°，<b>肘不外张</b>，不推到脖子前。</div>
+    </div>
+    <div class="ex">
+      <div class="nm">蝴蝶机夹胸<span class="en">PEC DECK</span><a href="https://www.muscledb.cn/exercises?muscle=chest" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 12</span><span class="tag l">36kg</span><span class="tag r">休 60s</span></div>
+      <div class="pt">肘微屈固定，<b>夹到中线停 1 秒</b>，慢放 3 秒。</div>
+    </div>
+    <div class="ex">
+      <div class="nm">哑铃侧平举<span class="en">LATERAL RAISE</span><a href="https://www.muscledb.cn/exercises?muscle=shoulders" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 20</span><span class="tag l">4kg/只</span><span class="tag r">休 45s</span></div>
+      <div class="pt">抬到与肩平，<b>不耸肩</b>，慢放 2 秒。</div>
+    </div>
+    <div class="ex">
+      <div class="nm">绳索下压<span class="en">CABLE PUSHDOWN</span><a href="https://www.muscledb.cn/exercises?muscle=arm" target="_blank" rel="noopener">教学</a></div>
+      <div class="tags"><span class="tag s">4 × 12</span><span class="tag l">22.5kg</span><span class="tag r">休 45s</span></div>
+      <div class="pt">肘夹紧体侧不动，<b>只做伸肘</b>。<span class="alt">肩前侧痛 → 改哑铃颈后臂屈伸</span></div>
+    </div>
+  </div>
+  <div class="line min"><b>最低完成版：</b>卧推 3×14 + 上斜 3×15 + 夹胸 3×12 = <b>约 30min</b>，拉伸照做。</div>
+  <div class="line alt"><b>排队超过 5 分钟：</b>卧推架被占 → 先做蝴蝶机 + 下压，卧推移到末尾；<b>不站着等，也不跳过卧推。</b></div>
+  <div class="stitle">该日拉伸 · 6 min</div>
+  <div class="stgrid">
+    <div class="st"><div class="h"><b>胸大肌 · 门框式</b><span>40s/侧</span></div><p>前臂贴门框，<b>肘略高于肩</b>，身体缓慢前移</p><div class="w">肩前侧刺痛 → 肘降到肩平</div><div class="for">对应 · 杠铃卧推 / 蝴蝶机</div></div>
+    <div class="st"><div class="h"><b>三角肌前束 · 站姿后伸</b><span>40s/侧</span></div><p>双手身后交握，手臂伸直、<b>肩胛后收</b></p><div class="w">肩峰痛 → 只做单侧轻拉</div><div class="for">对应 · 上斜推 / 侧平举</div></div>
+    <div class="st"><div class="h"><b>肱三头 · 过头屈肘</b><span>40s/侧</span></div><p>一手举过头顶屈肘，另一手轻压肘向后</p><div class="w">肩不适 → 改体侧下压拉伸</div><div class="for">对应 · 绳索下压</div></div>
+    <div class="st"><div class="h"><b>胸椎伸展 · 跪姿撑</b><span>40s/侧</span></div><p>跪坐双手前伸扶地，<b>胸口下沉、臀部不抬</b></p><div class="w">腰痛 → 幅度减小</div><div class="for">对应 · 卧推后胸椎放松</div></div>
+  </div>
+  <div class="line"><b>泡沫轴：</b>胸椎段（上背）45s 改善圆肩。<b>不滚腰椎。</b></div>
+</section>
+
+<!-- ============ 周日 · 休息 ============ -->
+<section class="day" id="d7">
+  <div class="shead">
+    <div class="type">完整休息日</div>
+    <div class="meta">周日 12/27 · <b>不训练 · 不补练 · 不用散步换加练</b></div>
+  </div>
+  <div class="line hr"><b>6 练收账，今天只做恢复：</b>睡够 7.5h、饮水 3L，三餐不放宽油脂与主食。</div>
+  <div class="line alt"><b>可以做的：</b>30min 散步、热水澡后拉伸、称重记录。<b>不做</b>任何力量或间歇；周日体重照样报。</div>
+  <div class="stitle">睡前放松序列 · 6 min</div>
+  <div class="stgrid">
+    <div class="st"><div class="h"><b>猫牛式</b><span>10 次慢速</span></div><p>四足位，<b>一节一节动</b>，不硬压腰</p><div class="w">腰痛 → 幅度减小</div><div class="for">对应 · 全周恢复</div></div>
+    <div class="st"><div class="h"><b>腘绳肌 · 仰卧毛巾</b><span>40s/侧</span></div><p>毛巾套脚掌，腿缓慢伸直，<b>腰贴地</b></p><div class="w">腿麻 → 减小角度</div><div class="for">对应 · 腿日 / 有氧累积</div></div>
+    <div class="st"><div class="h"><b>臀部 · 坐姿 4 字</b><span>40s/侧</span></div><p>脚踝搭对侧膝，<b>深呼吸放松</b>，不追求幅度</p><div class="w">膝内痛 → 减小前倾</div><div class="for">对应 · 腿日 / 久坐</div></div>
+    <div class="st"><div class="h"><b>髋屈肌 · 跪姿弓步</b><span>40s/侧</span></div><p>后膝着垫，<b>骨盆后倾、臀收紧</b>，别塌腰</p><div class="w">膝不适 → 站姿替代</div><div class="for">对应 · 久坐 / 划船机</div></div>
+  </div>
+</section>
+
+<!-- ============ 挂起 ============ -->
+<div class="sec">
+  <h2>本周挂起 · 硬指标</h2>
+  <div class="row3">
+    <div class="mini"><div class="k">背 45kg</div><div class="v">12/22 结案</div></div>
+    <div class="mini"><div class="k">胸 37.5</div><div class="v">12/26 判定</div></div>
+    <div class="mini"><div class="k">腿日峰值</div><div class="v">硬控 ≤155</div></div>
+  </div>
+  <div class="line" style="margin-top:9px"><b>判定：</b>有氧周均 &lt;132 → 下周 +1 档；132–139 维持。加档：4×12 全标准 + 最后 2 次不变形 + 零刺痛 → +1 档（≤5%）。<b>熔断：</b>关节刺痛 → 停该动作换替代；缺练不补。本周硬指标：睡眠 ≥7h × 5 晚 · 体重 198.5–200.5 斤 · 缺练当天回一句原因。</div>
+</div>
+
+<!-- ============ 饮食 ============ -->
+<div class="sec">
+  <h2>食堂 · 一天四餐（1650–1750 kcal · 蛋白 ≥160g）</h2>
+  <table>
+    <tr><th>时段</th><th>吃什么</th><th>关键</th></tr>
+    <tr><td><b>07:30 早餐</b><br>约 450</td><td>水煮蛋 2 + 无糖豆浆 300ml + 燕麦 40g（或全麦面包 2 片）+ 小番茄</td><td>避开油条、煎饼、肉包、含糖豆浆</td></tr>
+    <tr><td><b>12:00 午餐</b><br>约 600</td><td>蛋白 1.5–2 手掌（蒸鱼 / 白灼虾 / 鸡胸 / 瘦牛肉 / 去皮卤鸡腿）+ 蔬菜 2 拳 + 主食 1 拳</td><td>一荤两素一拳饭；不选红烧、糖醋、油炸、勾芡、干锅</td></tr>
+    <tr><td><b>17:30 练前</b><br>约 200</td><td>无糖酸奶 150g + 香蕉半根（力量日）或坚果 10g</td><td>练前 1h 补蛋白，不空腹训练</td></tr>
+    <tr><td><b>20:00 练后</b><br>约 500</td><td>蛋白 2 手掌 + 蔬菜 2 拳 + 主食 0.5–1 拳</td><td>练后 30–60min 内吃完；力量日 1 拳饭，有氧日 0.5 拳</td></tr>
+  </table>
+  <div class="line" style="margin-top:9px"><b>进食顺序：</b>汤 / 水 → 蔬菜 → 蛋白 → 主食。<b>避雷：</b>炸物、糖醋、勾芡、加工肉、含糖饮料。<b>周末：</b>可放宽一餐，不碰炸物与含糖饮料。</div>
+</div>
+
+<!-- ============ 关节 ============ -->
+<div class="sec">
+  <h2>关节红线</h2>
+  <div class="joint">
+    <div class="jb"><b>膝</b>蹲类 ≤90°、膝对脚尖、不锁死；哈克背臀贴实、脚踩中高位。刺痛 → 停蹲类，改臀桥 + 髋外展 + 腿弯举。</div>
+    <div class="jb"><b>踝</b>零跳跃零冲刺；坡走全脚掌落地、不垫脚，慢段也不垫脚抢速度。不适 → 改卧式单车。肿胀/刺痛超 48h → 就医。</div>
+    <div class="jb"><b>腰</b>划船腰不弓、配速掉就降档；臀桥不塌腰；泡沫轴不滚腰椎。放射到腿 → 停练就医。</div>
+    <div class="jb"><b>心率与疼痛</b>峰值 ≤155、硬顶 160，持续超 160 达 3min 立即降强度。肌肉酸胀 1–3 级正常继续；关节刺痛 4–5 级立即停。</div>
+  </div>
+</div>
+
+<footer>
+  <span>周期 6 · W1 · 起点周 · 12.21–12.27</span>
+  <span>数据来源：fitness/logs 至 2026-12-20 · week-20</span>
+</footer>
+
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var days=[].slice.call(document.querySelectorAll('.day'));
+  var KEY='fzplan_last';
+
+  function show(id,persist){
+    tabs.forEach(function(t){t.classList.toggle('on',t.dataset.d===id)});
+    days.forEach(function(d){d.classList.toggle('on',d.id===id)});
+    if(persist){try{localStorage.setItem(KEY,id)}catch(e){}}
+  }
+
+  function pad(n){return String(n).padStart(2,'0')}
+  var today=new Date();
+  var iso=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+  var todayId=null;
+  tabs.forEach(function(t){
+    if(t.dataset.date===iso){
+      todayId=t.dataset.d;
+      var b=document.createElement('span');
+      b.className='today'; b.textContent='今';
+      t.appendChild(b);
+    }
+  });
+
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){show(t.dataset.d,true)});
+  });
+
+  var start=tabs[0].dataset.date, end=tabs[tabs.length-1].dataset.date;
+  var saved=null;
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+
+  if(iso>=start && iso<=end && todayId){ show(todayId,false); }
+  else if(saved && document.getElementById(saved)){ show(saved,false); }
+  else { show(tabs[0].dataset.d,false); }
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
